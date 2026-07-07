@@ -108,6 +108,44 @@
   .channel-card .gauge-wrap{margin-top:4px;}
   .channel-card .kpi-delta{justify-content:center;}
 
+  .view-toggle-row{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin:18px 0 14px;}
+  .view-toggle{display:inline-flex; background:var(--panel-2); border:1px solid var(--border); border-radius:9px; padding:3px;}
+  .view-toggle-btn{
+    background:transparent; border:none; padding:7px 16px; font-size:12.5px; font-weight:700; color:var(--text-dim);
+    border-radius:7px; cursor:pointer; font-family:var(--font);
+  }
+  .view-toggle-btn.active{background:var(--gold); color:#161616;}
+
+  .channel-table-wrap{margin-bottom:16px; padding:18px;}
+  .channel-table-wrap:last-child{margin-bottom:0;}
+  .channel-table-title{
+    font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold);
+    margin-bottom:12px; display:flex; align-items:center; gap:8px;
+  }
+  .channel-table-title::after{content:''; flex:1; height:1px; background:var(--border);}
+  .channel-table-note{
+    font-size:11.5px; color:var(--text-dim); margin:-4px 0 12px; padding:8px 12px;
+    background:var(--panel-2); border-radius:7px; border-left:2.5px solid var(--gold); line-height:1.5;
+  }
+  .channel-table{width:100%; border-collapse:collapse; font-size:12.5px;}
+  .channel-table th{
+    text-align:right; font-size:10px; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-dim);
+    padding:0 14px 10px 0; border-bottom:2px solid var(--border); white-space:nowrap; font-weight:700; line-height:1.3; vertical-align:bottom;
+  }
+  .channel-table th:first-child{text-align:left; padding-left:0;}
+  .channel-table th:last-child{padding-right:0;}
+  .channel-table td{padding:12px 14px 12px 0; border-bottom:1px solid var(--border-soft); font-family:var(--mono); font-size:12.5px; white-space:nowrap; text-align:right;}
+  .channel-table td:last-child{padding-right:0;}
+  .channel-table tr:last-child td{border-bottom:none;}
+  .channel-table tbody tr:nth-child(even){background:var(--panel-2);}
+  .channel-table td.ch-name{font-family:var(--font); font-weight:700; color:var(--text); font-size:13px; text-align:left; padding-left:0;}
+  .channel-table th.num, .channel-table td.num{text-align:right;}
+  .channel-table .dist-cell{font-weight:700;}
+  .channel-table .dist-cell.pos{color:var(--green);}
+  .channel-table .dist-cell.neg{color:var(--red);}
+
+  .channel-tables-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; margin-bottom:14px; align-items:start;}
+
   .insight-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px;}
   .insight-card{padding:16px; display:flex; flex-direction:column; gap:10px;}
   .insight-card .ins-head{display:flex; justify-content:space-between; align-items:flex-start;}
@@ -205,6 +243,12 @@
   .sm-card .sm-sub{font-size:10px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:1px; font-weight:600;}
   .sm-card .chart-box{height:150px;}
   .sm-card .sm-foot{display:flex; justify-content:space-between; font-size:10.5px; color:var(--text-dim); margin-top:6px;}
+  .sm-group-title{
+    grid-column:1 / -1; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold);
+    margin-top:8px; padding-bottom:6px; display:flex; align-items:center; gap:8px;
+  }
+  .sm-group-title.first{margin-top:0;}
+  .sm-group-title::after{content:''; flex:1; height:1px; background:var(--border);}
 
   /* ---------- vendedores ---------- */
   .month-tabs{display:flex; gap:6px; flex-wrap:wrap;}
@@ -248,11 +292,17 @@
 
   /* ---------- media table ---------- */
   .table-scroll{overflow-x:auto;}
-  .media-table{width:100%; border-collapse:collapse; font-size:12.5px; min-width:640px;}
-  .media-table th{text-align:left; font-size:10px; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-dim); padding:10px 12px; border-bottom:1px solid var(--border); white-space:nowrap;}
-  .media-table td{padding:9px 12px; border-bottom:1px solid var(--border-soft); font-family:var(--mono); font-size:12px; white-space:nowrap;}
+  .media-table{width:100%; border-collapse:collapse; font-size:12px; table-layout:auto;}
+  .media-table th{text-align:right; font-size:9.5px; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-dim); padding:8px 8px; border-bottom:1px solid var(--border); white-space:nowrap; line-height:1.25;}
+  .media-table th:first-child, .media-table th.left{text-align:left;}
+  .media-table td{padding:9px 8px; border-bottom:1px solid var(--border-soft); font-family:var(--mono); font-size:11.5px; white-space:nowrap; text-align:right;}
+  .media-table td:first-child{text-align:left;}
   .media-table tr:last-child td{border-bottom:none;}
-  .media-table td.name{font-family:var(--font); font-weight:600; font-size:12.5px;}
+  .media-table td.name{font-family:var(--font); font-weight:700; font-size:12.5px; text-align:left; white-space:normal; line-height:1.3;}
+  .media-table td.name .loja-badge{display:block; font-family:var(--font); font-weight:600; font-size:9.5px; text-transform:uppercase; letter-spacing:0.04em; color:var(--gold); margin-top:1px;}
+  .media-table td.leitura{font-family:var(--font); font-size:11px; color:var(--text-dim); text-align:left; white-space:normal; max-width:150px; line-height:1.35;}
+  .media-table .margin-combo{white-space:nowrap;}
+  .media-table .margin-combo .arrow{color:var(--text-faint); margin:0 2px;}
   .delta-chip{display:inline-flex; align-items:center; gap:4px; font-weight:700; padding:2px 8px; border-radius:12px; font-size:10.5px;}
   .delta-chip.up{color:var(--green); background:var(--green-soft);}
   .delta-chip.down{color:var(--red); background:var(--red-soft);}
@@ -299,10 +349,16 @@
         <h2><span class="tag">Resumo</span> Total Geral Peças</h2>
         <div class="section-sub" id="kpiMonthLabel"></div>
       </div>
-      <div class="kpi-strip" id="kpiStrip"></div>
+      <div class="kpi-strip" id="kpiStrip" style="grid-template-columns:1fr;"></div>
 
-      <div class="section-sub" style="margin:20px 0 12px;">Indicadores por canal — % da meta de vendas atingida no mês</div>
-      <div class="channel-strip" id="channelStrip"></div>
+      <div class="view-toggle-row">
+        <div class="view-toggle">
+          <button class="view-toggle-btn active" data-mode="lojas" onclick="setViewMode('lojas')">Por loja</button>
+          <button class="view-toggle-btn" data-mode="consolidado" onclick="setViewMode('consolidado')">Consolidado</button>
+        </div>
+        <div class="section-sub">Meta, faturamento do mês, % da meta e margem x margem mínima, por canal</div>
+      </div>
+      <div id="channelTables"></div>
     </section>
 
     <section id="insightsSection">
@@ -316,8 +372,8 @@
 
     <section>
       <div class="section-head">
-        <h2><span class="tag">Visão anual</span> Progresso mês a mês, todos os canais</h2>
-        <div class="section-sub">Sem precisar trocar de mês — cada canal com sua evolução completa</div>
+        <h2><span class="tag">Visão anual</span> Acumulado do período, todos os canais</h2>
+        <div class="section-sub">Sem precisar trocar de mês — segue o alternador Por loja / Consolidado do Resumo</div>
       </div>
       <div class="card panel accum-panel">
         <div class="panel-head">
@@ -333,13 +389,12 @@
         </div>
         <div class="chart-box" style="height:320px;"><canvas id="lucroChart"></canvas></div>
       </div>
-      <div class="sm-grid" id="smGrid"></div>
     </section>
 
     <section>
       <div class="section-head">
         <h2><span class="tag">Detalhe</span> Desempenho por Categoria</h2>
-        <div class="section-sub">Snapshot do mês selecionado no topo</div>
+        <div class="section-sub">Mês selecionado no topo, com evolução e acumulado do período · segue o alternador Por loja / Consolidado do Resumo</div>
       </div>
       <div class="cat-grid" id="catGrid"></div>
     </section>
@@ -351,6 +406,7 @@
             <h3>Vendas vs. Meta — detalhe por linha</h3>
             <select id="trendSelect"></select>
           </div>
+          <div class="section-sub" id="trendMetaHint" style="margin-bottom:8px;"></div>
           <div class="chart-box"><canvas id="trendChart"></canvas></div>
         </div>
         <div class="card panel">
@@ -399,7 +455,7 @@
 
     <section id="dreSection">
       <div class="section-head">
-        <h2><span class="tag">DRE</span> Lucro Líquido & Despesas</h2>
+        <h2><span class="tag">DRE</span> Lucro Operacional & Despesas</h2>
       </div>
       <div class="card panel">
         <div class="stat-row" id="dreStats"></div>
@@ -409,7 +465,8 @@
 
     <section>
       <div class="section-head">
-        <h2><span class="tag">Comparativo</span> Média &apos;26 x Média &apos;25 — todas as linhas</h2>
+        <h2><span class="tag">Comparativo</span> Este ano x Ano passado, por canal</h2>
+        <div class="section-sub" id="mediaSectionSub">Média mensal de vendas e de margem em 2026 vs. 2025 — Atacado já consolidado</div>
       </div>
       <div class="card table-scroll">
         <table class="media-table" id="mediaTable"></table>
@@ -472,6 +529,14 @@ const MONTH_COL_START = 6;
 const MEDIA26_COL = 19;
 const MEDIA25_COL = 22;
 const CATEGORY_LABELS = ['MECÂNICA','LANTERNAGEM','ACESSÓRIOS','ATACADO','TOTAL GERAL PEÇAS','DESTAQUE VENDEDORES','QUÍMICOS','DRE'];
+/* Algumas planilhas de anos diferentes usam nomes ligeiramente diferentes para o mesmo canal
+   (ex.: a aba 2025 chama "Atacado" de "Externas"). Mapeamos os apelidos aqui. */
+const CATEGORY_ALIASES = { 'ATACADO': ['ATACADO','EXTERNAS'] };
+function labelMatchesCategory(cellText, label){
+  const aliases = CATEGORY_ALIASES[label] || [label];
+  const normText = norm(cellText);
+  return aliases.some(a => normText === norm(a));
+}
 const STORAGE_KEY = 'jorlan_pecas_dashboard_v2';
 const THEME_KEY = 'jorlan_pecas_theme';
 /* Nome do arquivo Excel que fica no MESMO repositório/pasta deste HTML no GitHub Pages.
@@ -490,8 +555,21 @@ function colors(){
   };
 }
 
-window.STATE = { data:null, currentMonthIdx:null, selectedVendMonthIdx:null, charts:{}, smCharts:[] };
+window.STATE = { data:null, currentMonthIdx:null, selectedVendMonthIdx:null, charts:{}, smCharts:[], viewMode:'lojas' };
 const STATE = window.STATE;
+
+function setViewMode(mode){
+  STATE.viewMode = mode;
+  document.querySelectorAll('.view-toggle-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+  if(STATE.data){
+    renderKPI();
+    renderCategoryCards();
+    renderAccumChart();
+    renderLucroChart();
+  }
+}
 
 /* =========================================================================
    THEME
@@ -531,8 +609,8 @@ function monthsArr(row, count=12, startCol=MONTH_COL_START){
   return arr;
 }
 
-function parseWorkbook(wb){
-  const sheetName = wb.SheetNames.includes('Peças') ? 'Peças' : wb.SheetNames[0];
+function parseWorkbook(wb, sheetNameOverride){
+  const sheetName = sheetNameOverride || (wb.SheetNames.includes('Peças') ? 'Peças' : wb.SheetNames[0]);
   const ws = wb.Sheets[sheetName];
   const rows = XLSX.utils.sheet_to_json(ws, {header:1, raw:true, defval:null});
 
@@ -540,7 +618,7 @@ function parseWorkbook(wb){
   CATEGORY_LABELS.forEach(label=>{
     catRows[label] = -1;
     for(let i=0;i<rows.length;i++){
-      if(norm(rows[i][1]) === norm(label)){ catRows[label] = i; break; }
+      if(labelMatchesCategory(rows[i][1], label)){ catRows[label] = i; break; }
     }
   });
 
@@ -630,6 +708,23 @@ function parseWorkbook(wb){
   if(lastMonthIdx === -1) lastMonthIdx = 0;
 
   return { categories, destaque, quimicos, dre, lastMonthIdx, sheetName };
+}
+
+/* Detecta abas nomeadas '2026' e '2025' (ano atual x ano anterior) no mesmo arquivo.
+   Se ambas existirem, guarda os dois anos separadamente para permitir comparação mês a mês
+   real (não apenas a média pré-calculada). Se só houver uma aba reconhecível, cai no
+   comportamento padrão de sempre (sem comparação por mês com o ano anterior). */
+function loadWorkbookMultiYear(wb){
+  const names = wb.SheetNames.map(n=>n.trim());
+  const idx2026 = names.findIndex(n=>n === '2026');
+  const idx2025 = names.findIndex(n=>n === '2025');
+  if(idx2026 !== -1 && idx2025 !== -1){
+    const parsed2026 = parseWorkbook(wb, wb.SheetNames[idx2026]);
+    const parsed2025 = parseWorkbook(wb, wb.SheetNames[idx2025]);
+    return { current: parsed2026, byYear:{ '2026':parsed2026, '2025':parsed2025 }, hasPriorYear:true };
+  }
+  const parsed = parseWorkbook(wb);
+  return { current: parsed, byYear:{ '2026':parsed }, hasPriorYear:false };
 }
 
 /* =========================================================================
@@ -781,59 +876,88 @@ function renderKPI(){
         </div>
       </div>`;
   }
-
-  const storeDefs = [
-    { key:'JO', label:'Loja JO', lines:[{label:'Mecânica', cat:'MECÂNICA', target:'META JO'}, {label:'Acessórios', cat:'ACESSÓRIOS', target:'META JO'}] },
-    { key:'JP', label:'Loja JP', lines:[{label:'Mecânica', cat:'MECÂNICA', target:'META JP'}, {label:'Acessórios', cat:'ACESSÓRIOS', target:'META JP'}] },
-    { key:'CONSOLIDADO', label:'Consolidado', lines:[{label:'Lanternagem', cat:'LANTERNAGEM', target:'META'}, {label:'Atacado', cat:'ATACADO', target:null}] }
-  ];
-
-  storeDefs.forEach(store=>{
-    let gaugesHtml = '';
-    let vendasSumTotal = 0, metaSumTotal = 0;
-    store.lines.forEach(line=>{
-      const cat = d.categories.find(x=>x.name===line.cat);
-      if(!cat) return;
-      const targets = line.target ? cat.targets.filter(t=>t.targetName===line.target) : cat.targets;
-      let vendasSum=0, metaSum=0;
-      targets.forEach(t=>{
-        if(typeof t.vendas[mi]==='number') vendasSum += t.vendas[mi];
-        if(typeof t.metaValue==='number') metaSum += t.metaValue;
-      });
-      vendasSumTotal += vendasSum; metaSumTotal += metaSum;
-      const pct = metaSum ? (vendasSum/metaSum)*100 : 0;
-      gaugesHtml += `
-        <div class="store-gauge-item">
-          <div class="gauge-wrap">${buildGauge(pct, 118)}</div>
-          <div class="mini-label">${line.label}</div>
-        </div>`;
-    });
-    strip.innerHTML += `
-      <div class="card kpi-card">
-        <div class="kpi-label">${store.label}</div>
-        <div class="store-gauges">${gaugesHtml}</div>
-        <div class="kpi-delta" style="justify-content:center;">${fmtBRL(vendasSumTotal,true)} / ${fmtBRL(metaSumTotal,true)}</div>
-      </div>`;
-  });
+  renderChannelTables();
 }
 
 /* =========================================================================
-   RENDER: CHANNEL GAUGES (Mecânica, Lanternagem, Acessórios, Atacado)
+   RENDER: CHANNEL TABLES (Por loja / Consolidado toggle)
+   Meta, Faturamento do mês, % da meta, Margem do mês x Margem mínima, distância.
    ========================================================================= */
-function renderChannelGauges(){
+function buildChannelTableHTML(title, rows, note){
+  const rowsHtml = rows.map(r=>{
+    const pct = r.meta ? (r.vendas/r.meta)*100 : null;
+    const dist = (r.lbMes!=null && r.marginTarget!=null) ? (r.lbMes - r.marginTarget) : null;
+    const distClass = dist==null ? '' : (dist>=0?'pos':'neg');
+    return `<tr>
+      <td class="ch-name">${r.name}</td>
+      <td class="num">${fmtBRL(r.meta)}</td>
+      <td class="num">${fmtBRL(r.vendas)}</td>
+      <td class="num">${pct!=null?pct.toFixed(0)+'%':'—'}</td>
+      <td class="num">${fmtPct(r.lbMes,1)}</td>
+      <td class="num">${fmtPct(r.marginTarget,0)}</td>
+      <td class="num dist-cell ${distClass}">${dist!=null?(dist>=0?'+':'')+fmtPP(dist,1):'—'}</td>
+    </tr>`;
+  }).join('');
+  return `
+    <div class="card channel-table-wrap">
+      <div class="channel-table-title">${title}</div>
+      ${note? `<div class="channel-table-note">${note}</div>`:''}
+      <div class="table-scroll">
+      <table class="channel-table">
+        <thead><tr>
+          <th>Canal</th><th class="num">Meta</th><th class="num">Faturamento<br>Mês</th><th class="num">%<br>Meta</th>
+          <th class="num">Margem<br>Mês</th><th class="num">Margem<br>Mínima</th><th class="num">Distância</th>
+        </tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      </div>
+    </div>`;
+}
+
+function renderChannelTables(){
+  const d = STATE.data;
   const mi = STATE.currentMonthIdx;
-  const strip = document.getElementById('channelStrip');
-  strip.innerHTML = '';
-  CHANNEL_DEFS.forEach(ch=>{
-    const w = channelWeighted(ch.key, mi);
-    const pct = w.meta ? (w.vendas/w.meta)*100 : 0;
-    strip.innerHTML += `
-      <div class="card channel-card">
-        <div class="kpi-label">${ch.label.split(' (')[0]}</div>
-        <div class="gauge-wrap">${buildGauge(pct, 140)}</div>
-        <div class="kpi-delta">${fmtBRL(w.vendas,true)} / ${fmtBRL(w.meta,true)}</div>
-      </div>`;
-  });
+  const container = document.getElementById('channelTables');
+  const targetOf = key => CHANNEL_DEFS.find(c=>c.key===key).marginTarget;
+
+  if(STATE.viewMode === 'consolidado'){
+    const rows = CHANNEL_DEFS.map(ch=>{
+      const w = channelWeighted(ch.key, mi);
+      return { name: ch.label.split(' (')[0], vendas:w.vendas, meta:w.meta, lbMes:w.lb, marginTarget:ch.marginTarget };
+    });
+    container.innerHTML = buildChannelTableHTML('Consolidado — todas as lojas', rows);
+    return;
+  }
+
+  function targetRow(catName, targetName, marginTarget, displayName){
+    const cat = d.categories.find(c=>c.name===catName);
+    const t = cat ? cat.targets.find(x=>x.targetName===targetName) : null;
+    if(!t) return null;
+    return { name: displayName, vendas:t.vendas[mi], meta:t.metaValue, lbMes:t.lb[mi], marginTarget };
+  }
+  const joRows = [
+    targetRow('MECÂNICA','META JO', targetOf('MECÂNICA'), 'Mecânica'),
+    targetRow('ACESSÓRIOS','META JO', targetOf('ACESSÓRIOS'), 'Acessórios')
+  ].filter(Boolean);
+  const jpRows = [
+    targetRow('MECÂNICA','META JP', targetOf('MECÂNICA'), 'Mecânica'),
+    targetRow('ACESSÓRIOS','META JP', targetOf('ACESSÓRIOS'), 'Acessórios')
+  ].filter(Boolean);
+
+  const lanternagemW = channelWeighted('LANTERNAGEM', mi);
+  const atacadoW = channelWeighted('ATACADO', mi);
+  const geralRows = [
+    { name:'Lanternagem', vendas:lanternagemW.vendas, meta:lanternagemW.meta, lbMes:lanternagemW.lb, marginTarget:targetOf('LANTERNAGEM') },
+    { name:'Atacado (Balcão+Atacado+E-comm)', vendas:atacadoW.vendas, meta:atacadoW.meta, lbMes:atacadoW.lb, marginTarget:targetOf('ATACADO') }
+  ];
+
+  container.innerHTML = `
+    <div class="channel-tables-grid">
+      ${joRows.length? buildChannelTableHTML('Loja JO', joRows) : ''}
+      ${jpRows.length? buildChannelTableHTML('Loja JP', jpRows) : ''}
+    </div>
+    ${buildChannelTableHTML('Geral', geralRows, 'Lanternagem e Atacado não são segmentados por loja nesta planilha — valem para o negócio como um todo.')}
+  `;
 }
 
 /* =========================================================================
@@ -845,14 +969,15 @@ function renderChannelGauges(){
 function renderInsights(){
   const c = colors();
   const lastIdx = STATE.data.lastMonthIdx;
+  const viewIdx = STATE.currentMonthIdx!=null ? STATE.currentMonthIdx : lastIdx;
   const grid = document.getElementById('insightGrid');
   grid.innerHTML = '';
 
   const results = CHANNEL_DEFS.map(ch=>{
     const series = channelSeries(ch.key);
-    const lastLb = series.lb[lastIdx];
-    const prevLb = lastIdx>0 ? series.lb[lastIdx-1] : null;
-    const lastVendas = series.vendas[lastIdx] || 0;
+    const lastLb = series.lb[viewIdx];
+    const prevLb = viewIdx>0 ? series.lb[viewIdx-1] : null;
+    const lastVendas = series.vendas[viewIdx] || 0;
     const gap = (lastLb!=null) ? (ch.marginTarget - lastLb) : null; // positive = below target
     const opportunityMonth = (gap!=null && gap>0) ? lastVendas*gap : 0;
     let opportunityAcum = 0;
@@ -872,7 +997,7 @@ function renderInsights(){
     summaryEl.innerHTML = `
       <div class="ins-icon">🎯</div>
       <div class="ins-summary-text">
-        Maior oportunidade de margem: <b>${top.ch.label.split(' (')[0]}</b>, hoje em
+        Maior oportunidade de margem: <b>${top.ch.label.split(' (')[0]}</b>, em ${MONTHS[viewIdx]} está em
         <b>${fmtPct(top.lastLb,1)}</b> contra a meta de <b>${fmtPct(top.ch.marginTarget,0)}</b>.
         Fechando essa diferença no ritmo de vendas atual, o ganho seria de aproximadamente
         <b>${fmtBRL(top.opportunityMonth)}/mês</b> (≈ ${fmtBRL(top.opportunityAcum)} acumulados de ${MONTHS[0]} a ${MONTHS[lastIdx]}).
@@ -881,7 +1006,7 @@ function renderInsights(){
   } else {
     summaryEl.innerHTML = `
       <div class="ins-icon">✅</div>
-      <div class="ins-summary-text">Todos os canais estão dentro ou acima da meta de margem no último mês. Bom momento para manter a política de preços e mix atual.</div>`;
+      <div class="ins-summary-text">Todos os canais estão dentro ou acima da meta de margem em ${MONTHS[viewIdx]}. Bom momento para manter a política de preços e mix atual.</div>`;
   }
 
   results.forEach(r=>{
@@ -891,7 +1016,7 @@ function renderInsights(){
     let trendHtml = '';
     if(trendDelta!=null){
       const cls = trendDelta>=0?'up':'down';
-      trendHtml = `<span class="delta-chip ${cls}">${trendDelta>=0?'▲':'▼'} ${Math.abs(trendDelta*100).toFixed(1)} p.p. vs ${MONTHS[lastIdx-1]}</span>`;
+      trendHtml = `<span class="delta-chip ${cls}">${trendDelta>=0?'▲':'▼'} ${Math.abs(trendDelta*100).toFixed(1)} p.p. vs ${MONTHS[viewIdx-1]}</span>`;
     }
     let insText = '';
     if(lastLb==null){
@@ -911,7 +1036,7 @@ function renderInsights(){
       <div class="ins-margin-row">
         <div>
           <div class="ins-margin-val" style="color:${lastLb==null?c.textDim:(onTarget?c.green:c.red)}">${fmtPct(lastLb,1)}</div>
-          <div class="ins-margin-target">meta mínima ${fmtPct(ch.marginTarget,0)} · ${MONTHS[lastIdx]}</div>
+          <div class="ins-margin-target">meta mínima ${fmtPct(ch.marginTarget,0)} · ${MONTHS[viewIdx]}</div>
         </div>
         ${trendHtml}
       </div>
@@ -959,6 +1084,10 @@ function renderCategoryCards(){
       trendTxt = (delta>=0?'▲ ':'▼ ') + Math.abs(delta).toFixed(1) + '%';
     }
     const lucroMes = (typeof vendas==='number' && typeof t.lb[mi]==='number') ? vendas*t.lb[mi] : null;
+    const lastIdx = STATE.data.lastMonthIdx;
+    const vendasAcum = sumSeries(t.vendas, lastIdx);
+    const metaAcum = meta ? meta*(lastIdx+1) : null;
+    const lucroAcum = sumSeries(lucroSeries(t), lastIdx);
     const card = document.createElement('div');
     card.className = 'card cat-card';
     card.innerHTML = `
@@ -983,12 +1112,17 @@ function renderCategoryCards(){
       ${buildSparkline(t.vendas.slice(0,12), meta)}
       <div class="lucro-row">Lucro bruto do mês: <b>${fmtBRL(lucroMes)}</b></div>
       <div class="foot-row">
+        <span>Acum ${MONTHS[0]}–${MONTHS[lastIdx]}: <b>${fmtBRL(vendasAcum,true)}</b> / meta <b>${fmtBRL(metaAcum,true)}</b></span>
+        <span>Lucro bruto acum: <b style="color:${c.green}">${fmtBRL(lucroAcum,true)}</b></span>
+      </div>
+      <div class="foot-row">
         <span>Média '26: <b>${fmtBRL(t.media26,true)}</b></span>
         <span>Média '25: <b>${fmtBRL(t.media25,true)}</b></span>
       </div>
     `;
     return card;
   }
+
 
   function buildAtacadoCard(cat){
     let sumVendas=0, sumMeta=0, sumLucro=0, sumPrev=0, hasPrev=true;
@@ -1026,6 +1160,10 @@ function renderCategoryCards(){
     }
     const combinedMedia26 = cat.targets.reduce((s,t)=> s + (t.media26||0), 0);
     const combinedMedia25 = cat.targets.reduce((s,t)=> s + (t.media25||0), 0);
+    const lastIdx = STATE.data.lastMonthIdx;
+    const vendasAcum = sumSeries(combinedVendas, lastIdx);
+    const metaAcum = sumMeta ? sumMeta*(lastIdx+1) : null;
+    const lucroAcumTotal = cat.targets.reduce((s,t)=> s + sumSeries(lucroSeries(t), lastIdx), 0);
 
     const card = document.createElement('div');
     card.className = 'card cat-card cat-card-wide';
@@ -1053,11 +1191,86 @@ function renderCategoryCards(){
       ${buildSparkline(combinedVendas, sumMeta)}
       <div class="lucro-row">Lucro bruto do mês (total): <b>${fmtBRL(sumLucro)}</b> ${trendTxt?`&nbsp;·&nbsp;${trendTxt}`:''}</div>
       <div class="foot-row">
+        <span>Acum ${MONTHS[0]}–${MONTHS[lastIdx]}: <b>${fmtBRL(vendasAcum,true)}</b> / meta <b>${fmtBRL(metaAcum,true)}</b></span>
+        <span>Lucro bruto acum: <b style="color:${c.green}">${fmtBRL(lucroAcumTotal,true)}</b></span>
+      </div>
+      <div class="foot-row">
         <span>Média '26 (total): <b>${fmtBRL(combinedMedia26,true)}</b></span>
         <span>Média '25 (total): <b>${fmtBRL(combinedMedia25,true)}</b></span>
       </div>
     `;
     return card;
+  }
+
+  function buildCombinedChannelCard(chKey, displayLabel){
+    const cat = d.categories.find(x=>x.name===chKey);
+    if(!cat) return null;
+    const w = channelWeighted(chKey, mi);
+    const pct = w.meta ? (w.vendas/w.meta)*100 : 0;
+    const pillClass = pct>=100?'green':(pct>=70?'amber':'red');
+    const prevW = mi>0 ? channelWeighted(chKey, mi-1) : null;
+    let trendTxt = '';
+    if(prevW && typeof prevW.vendas==='number' && prevW.vendas>0 && typeof w.vendas==='number'){
+      const delta = ((w.vendas-prevW.vendas)/prevW.vendas)*100;
+      trendTxt = (delta>=0?'▲ ':'▼ ') + Math.abs(delta).toFixed(1) + '%';
+    }
+    const combinedVendas = [];
+    for(let m=0;m<12;m++){ combinedVendas.push(channelWeighted(chKey, m).vendas); }
+    const combinedMedia26 = cat.targets.reduce((s,t)=> s + (t.media26||0), 0);
+    const combinedMedia25 = cat.targets.reduce((s,t)=> s + (t.media25||0), 0);
+    const lastIdx = STATE.data.lastMonthIdx;
+    const vendasAcum = sumSeries(combinedVendas, lastIdx);
+    const metaAcum = w.meta ? w.meta*(lastIdx+1) : null;
+    const lucroAcum = cat.targets.reduce((s,t)=> s + sumSeries(lucroSeries(t), lastIdx), 0);
+    const card = document.createElement('div');
+    card.className = 'card cat-card';
+    card.innerHTML = `
+      <div class="head">
+        <div>
+          <div class="group-name">${chKey}</div>
+          <div class="name">${displayLabel}</div>
+        </div>
+        <span class="pill ${pillClass}">${pct?pct.toFixed(0):'—'}%</span>
+      </div>
+      <div class="numbers">
+        <div>
+          <div class="vendas-val">${fmtBRL(w.vendas)}</div>
+          <div class="meta-val">meta ${fmtBRL(w.meta)}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="meta-val">LB ${fmtPct(w.lb,1)}</div>
+          <div class="meta-val">${trendTxt}</div>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${Math.min(pct,100)}%; background:${pct>=100?c.green:(pct>=70?c.amber:c.red)};"></div></div>
+      ${buildSparkline(combinedVendas, w.meta)}
+      <div class="lucro-row">Lucro bruto do mês: <b>${fmtBRL(w.lucro)}</b></div>
+      <div class="foot-row">
+        <span>Acum ${MONTHS[0]}–${MONTHS[lastIdx]}: <b>${fmtBRL(vendasAcum,true)}</b> / meta <b>${fmtBRL(metaAcum,true)}</b></span>
+        <span>Lucro bruto acum: <b style="color:${c.green}">${fmtBRL(lucroAcum,true)}</b></span>
+      </div>
+      <div class="foot-row">
+        <span>Média '26 (total): <b>${fmtBRL(combinedMedia26,true)}</b></span>
+        <span>Média '25 (total): <b>${fmtBRL(combinedMedia25,true)}</b></span>
+      </div>
+    `;
+    return card;
+  }
+
+  if(STATE.viewMode === 'consolidado'){
+    const block = document.createElement('div');
+    block.className = 'store-block';
+    block.innerHTML = `<div class="store-block-title">Consolidado — todas as lojas</div>`;
+    const grid = document.createElement('div');
+    grid.className = 'cat-grid';
+    const mecCard = buildCombinedChannelCard('MECÂNICA','Mecânica (JO + JP)');
+    const lantCard = buildCombinedChannelCard('LANTERNAGEM','Lanternagem');
+    const acessCard = buildCombinedChannelCard('ACESSÓRIOS','Acessórios (JO + JP)');
+    [mecCard, lantCard, acessCard].forEach(cardEl=>{ if(cardEl) grid.appendChild(cardEl); });
+    if(atacadoCat) grid.appendChild(buildAtacadoCard(atacadoCat));
+    block.appendChild(grid);
+    container.appendChild(block);
+    return;
   }
 
   ['JO','JP','CONSOLIDADO'].forEach(storeKey=>{
@@ -1089,6 +1302,29 @@ function allTargetsFlat(){
   return flat;
 }
 
+/* Builds channel-level (store-combined) pseudo-targets for the "Consolidado" view of
+   the Visão Anual charts (Mecânica/Acessórios JO+JP summed, Lanternagem, Atacado combined). */
+function buildConsolidatedTargets(){
+  const lastIdx = STATE.data.lastMonthIdx;
+  return CHANNEL_DEFS.map(ch=>{
+    const cat = STATE.data.categories.find(c=>c.name===ch.key);
+    const vendasFull = [], lbFull = [];
+    for(let m=0;m<12;m++){
+      const w = m<=lastIdx ? channelWeighted(ch.key, m) : { vendas:null, lb:null };
+      vendasFull.push(w.vendas); lbFull.push(w.lb);
+    }
+    const metaValue = cat ? cat.targets.reduce((s,t)=> s+(t.metaValue||0), 0) : null;
+    const media26 = cat ? cat.targets.reduce((s,t)=> s+(t.media26||0), 0) : null;
+    const media25 = cat ? cat.targets.reduce((s,t)=> s+(t.media25||0), 0) : null;
+    const label = ch.label.split(' (')[0];
+    return { key: ch.key+'|COMBINED', label, target:{ category:ch.key, targetName:label, metaValue, vendas:vendasFull, lb:lbFull, media26, media25 } };
+  });
+}
+
+function getVisaoAnualTargets(){
+  return STATE.viewMode === 'consolidado' ? buildConsolidatedTargets() : allTargetsFlat();
+}
+
 /* Store grouping: JO and JP are two different physical stores; lines without
    a JO/JP suffix (Lanternagem, Atacado, Total Geral) are consolidated (not split by store). */
 function storeGroupOf(targetName){
@@ -1096,7 +1332,7 @@ function storeGroupOf(targetName){
   if(/\bJP\b/.test(targetName)) return 'JP';
   return 'CONSOLIDADO';
 }
-const STORE_LABELS = { JO:'Loja JO', JP:'Loja JP', CONSOLIDADO:'Consolidado (todas as lojas)' };
+const STORE_LABELS = { JO:'Loja JO', JP:'Loja JP', CONSOLIDADO:'Geral' };
 
 function groupFlatByStore(flat){
   const groups = { JO:[], JP:[], CONSOLIDADO:[] };
@@ -1158,16 +1394,18 @@ function channelSeries(catName){
 function renderAccumChart(){
   const c = colors();
   const lastIdx = STATE.data.lastMonthIdx;
-  const flat = allTargetsFlat().filter(f=> f.key !== 'TOTAL GERAL PEÇAS|META');
-  const order = { JO:0, JP:1, CONSOLIDADO:2 };
-  flat.sort((a,b)=> order[storeGroupOf(a.target.targetName)] - order[storeGroupOf(b.target.targetName)]);
-  const labels = flat.map(f=> f.target.targetName + ' · ' + f.target.category.split(' ')[0]);
+  const flat = getVisaoAnualTargets().filter(f=> f.key !== 'TOTAL GERAL PEÇAS|META');
+  if(STATE.viewMode !== 'consolidado'){
+    const order = { JO:0, JP:1, CONSOLIDADO:2 };
+    flat.sort((a,b)=> order[storeGroupOf(a.target.targetName)] - order[storeGroupOf(b.target.targetName)]);
+  }
+  const labels = flat.map(f=> STATE.viewMode==='consolidado' ? f.label : (f.target.targetName + ' · ' + f.target.category.split(' ')[0]));
   const realizado = flat.map(f=>{
     let sum=0; for(let m=0;m<=lastIdx;m++){ if(typeof f.target.vendas[m]==='number') sum+=f.target.vendas[m]; } return sum;
   });
   const metaAcum = flat.map(f=> f.target.metaValue ? f.target.metaValue*(lastIdx+1) : null);
 
-  document.getElementById('accumHint').textContent = 'Jan a ' + MONTHS[lastIdx] + '/26';
+  document.getElementById('accumHint').textContent = 'Jan a ' + MONTHS[lastIdx] + '/26' + (STATE.viewMode==='consolidado' ? ' · consolidado' : ' · por loja');
 
   if(STATE.charts.accum) STATE.charts.accum.destroy();
   const ctx = document.getElementById('accumChart').getContext('2d');
@@ -1194,10 +1432,12 @@ function renderAccumChart(){
 function renderLucroChart(){
   const c = colors();
   const lastIdx = STATE.data.lastMonthIdx;
-  const flat = allTargetsFlat().filter(f=> f.key !== 'TOTAL GERAL PEÇAS|META');
-  const order = { JO:0, JP:1, CONSOLIDADO:2 };
-  flat.sort((a,b)=> order[storeGroupOf(a.target.targetName)] - order[storeGroupOf(b.target.targetName)]);
-  const labels = flat.map(f=> f.target.targetName + ' · ' + f.target.category.split(' ')[0]);
+  const flat = getVisaoAnualTargets().filter(f=> f.key !== 'TOTAL GERAL PEÇAS|META');
+  if(STATE.viewMode !== 'consolidado'){
+    const order = { JO:0, JP:1, CONSOLIDADO:2 };
+    flat.sort((a,b)=> order[storeGroupOf(a.target.targetName)] - order[storeGroupOf(b.target.targetName)]);
+  }
+  const labels = flat.map(f=> STATE.viewMode==='consolidado' ? f.label : (f.target.targetName + ' · ' + f.target.category.split(' ')[0]));
   const lucroAcum = flat.map(f=> sumSeries(lucroSeries(f.target), lastIdx));
 
   if(STATE.charts.lucro) STATE.charts.lucro.destroy();
@@ -1221,81 +1461,6 @@ function renderLucroChart(){
   });
 }
 
-function renderSmallMultiples(){
-  STATE.smCharts.forEach(ch=>ch.destroy());
-  STATE.smCharts = [];
-  const c = colors();
-  const lastIdx = STATE.data.lastMonthIdx;
-  const flat = allTargetsFlat();
-  const groups = { JO:[], JP:[], CONSOLIDADO:[] };
-  flat.forEach(f=> groups[storeGroupOf(f.target.targetName)].push(f));
-  const container = document.getElementById('smGrid');
-  container.innerHTML = '';
-
-  let globalIdx = 0;
-  ['JO','JP','CONSOLIDADO'].forEach(storeKey=>{
-    const items = groups[storeKey];
-    if(!items.length) return;
-    const block = document.createElement('div');
-    block.className = 'store-block';
-    block.innerHTML = `<div class="store-block-title">${STORE_LABELS[storeKey]}</div>`;
-    const grid = document.createElement('div');
-    grid.className = 'sm-grid';
-
-    items.forEach(f=>{
-      const idx = globalIdx++;
-      const t = f.target;
-      const labels = MONTHS.slice(0, lastIdx+1);
-      const vendasData = t.vendas.slice(0, lastIdx+1);
-      let sumV=0, sumM=0;
-      vendasData.forEach(v=>{ if(typeof v==='number') sumV+=v; });
-      if(t.metaValue) sumM = t.metaValue*(lastIdx+1);
-      const pctAcum = sumM ? (sumV/sumM)*100 : null;
-      const lucroAcum = sumSeries(lucroSeries(t), lastIdx);
-      const lineColor = LINE_PALETTE[idx % LINE_PALETTE.length];
-
-      const card = document.createElement('div');
-      card.className = 'card sm-card';
-      const canvasId = 'sm-canvas-' + idx;
-      card.innerHTML = `
-        <div class="sm-head">
-          <div>
-            <div class="sm-sub">${t.category.replace('TOTAL GERAL PEÇAS','TOTAL GERAL')}</div>
-            <div class="sm-title">${t.targetName}</div>
-          </div>
-          <span class="pill ${pctAcum>=100?'green':(pctAcum>=70?'amber':'red')}">${pctAcum!=null?pctAcum.toFixed(0)+'%':'—'}</span>
-        </div>
-        <div class="chart-box"><canvas id="${canvasId}"></canvas></div>
-        <div class="sm-foot">
-          <span>Acum: <b>${fmtBRL(sumV,true)}</b></span>
-          <span>Meta: <b>${fmtBRL(sumM,true)}</b></span>
-        </div>
-        <div class="sm-foot"><span>Lucro bruto acum: <b style="color:${c.green}">${fmtBRL(lucroAcum,true)}</b></span></div>
-      `;
-      grid.appendChild(card);
-
-      const ctx = card.querySelector('canvas').getContext('2d');
-      const ch = new Chart(ctx, {
-        data:{ labels, datasets:[
-          { type:'bar', label:'Vendas', data:vendasData, backgroundColor:lineColor, borderRadius:4, maxBarThickness:26 },
-          { type:'line', label:'Meta', data:labels.map(()=>t.metaValue), borderColor:c.textFaint, borderDash:[5,4], borderWidth:1.5, pointRadius:0 }
-        ]},
-        options:{
-          responsive:true, maintainAspectRatio:false,
-          plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:(k)=> k.dataset.label+': '+fmtBRL(k.parsed.y) } } },
-          scales:{
-            x:{ ticks:{color:c.textFaint, font:{size:9.5}}, grid:{display:false} },
-            y:{ display:false }
-          }
-        }
-      });
-      STATE.smCharts.push(ch);
-    });
-
-    block.appendChild(grid);
-    container.appendChild(block);
-  });
-}
 
 /* =========================================================================
    RENDER: TREND CHART (Vendas vs Meta selectable)
@@ -1333,12 +1498,17 @@ function renderTrendChart(){
   const vendasData = t.vendas.slice(0, lastIdx+1);
   const metaData = labels.map(()=> t.metaValue);
 
+  const hintEl = document.getElementById('trendMetaHint');
+  if(hintEl){
+    hintEl.textContent = t.metaValue!=null ? `Meta mensal: ${fmtBRL(t.metaValue)}` : 'Sem meta cadastrada para esta linha';
+  }
+
   if(STATE.charts.trend) STATE.charts.trend.destroy();
   const ctx = document.getElementById('trendChart').getContext('2d');
   STATE.charts.trend = new Chart(ctx, {
     data:{ labels, datasets:[
       { type:'bar', label:'Vendas', data:vendasData, backgroundColor:c.blue, borderRadius:5, maxBarThickness:38, order:2 },
-      { type:'line', label:'Meta', data:metaData, borderColor:c.gold, borderDash:[6,4], borderWidth:2, pointRadius:0, tension:0, order:1 }
+      { type:'line', label:'Meta', data:metaData, borderColor:c.gold, borderDash:[6,4], borderWidth:2, pointRadius:0, tension:0, order:1, hidden:false }
     ]},
     options:{
       responsive:true, maintainAspectRatio:false,
@@ -1487,30 +1657,47 @@ function renderQuimicos(){
   const custo = d.quimicos[custoKey] || [];
   const qtd = d.quimicos[qtdKey] || [];
   const lastIdx = STATE.data.lastMonthIdx;
-  const custoAtual = custo[lastIdx], qtdAtual = qtd[lastIdx];
+  const viewIdx = STATE.currentMonthIdx!=null ? Math.min(STATE.currentMonthIdx, lastIdx) : lastIdx;
+  const custoAtual = custo[viewIdx], qtdAtual = qtd[viewIdx];
   const custoUnit = (custoAtual && qtdAtual) ? custoAtual/qtdAtual : null;
 
   document.getElementById('quimicosStats').innerHTML = `
-    <div class="stat"><div class="lbl">Custo total (${MONTHS[lastIdx]})</div><div class="val">${fmtBRL(custoAtual)}</div></div>
-    <div class="stat"><div class="lbl">Produtos vendidos</div><div class="val">${fmtNum(qtdAtual)}</div></div>
+    <div class="stat"><div class="lbl">Custo total (${MONTHS[viewIdx]})</div><div class="val">${fmtBRL(custoAtual)}</div></div>
+    <div class="stat"><div class="lbl">Produtos vendidos (${MONTHS[viewIdx]})</div><div class="val">${fmtNum(qtdAtual)}</div></div>
     <div class="stat"><div class="lbl">Custo médio / produto</div><div class="val">${fmtBRL(custoUnit)}</div></div>
   `;
 
   const labels = MONTHS.slice(0, lastIdx+1);
+  const qtdData = qtd.slice(0, lastIdx+1);
+  const qtdMax = Math.max(...qtdData.filter(v=>typeof v==='number'), 1);
   if(STATE.charts.quimicos) STATE.charts.quimicos.destroy();
   const ctx = document.getElementById('quimicosChart').getContext('2d');
   STATE.charts.quimicos = new Chart(ctx, {
     data:{ labels, datasets:[
       { type:'bar', label:'Custo total (R$)', data:custo.slice(0,lastIdx+1), backgroundColor:c.red, borderRadius:5, yAxisID:'y', maxBarThickness:34 },
-      { type:'line', label:'Produtos vendidos', data:qtd.slice(0,lastIdx+1), borderColor:c.gold, backgroundColor:c.gold, tension:.3, yAxisID:'y1', pointRadius:3 }
+      { type:'line', label:'Produtos vendidos', data:qtdData, borderColor:c.gold, backgroundColor:c.gold, tension:.3, yAxisID:'y1', pointRadius:3, pointHoverRadius:6 }
     ]},
     options:{
       responsive:true, maintainAspectRatio:false,
-      plugins:{ legend:{ labels:{color:c.textDim} } },
+      onClick:(evt, elements)=>{
+        if(!elements.length) return;
+        const idx = elements[0].index;
+        const sel = document.getElementById('monthSelect');
+        if(idx <= STATE.data.lastMonthIdx){
+          sel.value = idx;
+          STATE.currentMonthIdx = idx;
+          renderKPI(); renderCategoryCards(); renderQuimicos(); renderDRE(); renderInsights();
+        }
+      },
+      onHover:(evt, elements)=>{ evt.native.target.style.cursor = elements.length ? 'pointer' : 'default'; },
+      plugins:{
+        legend:{ labels:{color:c.textDim} },
+        tooltip:{ callbacks:{ label:(k)=> k.dataset.label+': '+ (k.datasetIndex===0 ? fmtBRL(k.parsed.y) : fmtNum(k.parsed.y)) } }
+      },
       scales:{
         x:{ ticks:{color:c.textDim}, grid:{color:c.border} },
-        y:{ position:'left', ticks:{color:c.textDim, callback:v=>fmtBRL(v,true)}, grid:{color:c.border} },
-        y1:{ position:'right', ticks:{color:c.textDim}, grid:{display:false} }
+        y:{ position:'left', beginAtZero:true, ticks:{color:c.textDim, callback:v=>fmtBRL(v,true)}, grid:{color:c.border} },
+        y1:{ position:'right', beginAtZero:true, suggestedMax:qtdMax*1.15, ticks:{color:c.textDim, callback:v=>fmtNum(v)}, grid:{display:false} }
       }
     }
   });
@@ -1533,15 +1720,21 @@ function renderDRE(){
   let lastDreIdx = -1;
   lucro.forEach((v,i)=>{ if(typeof v==='number') lastDreIdx = i; });
   if(lastDreIdx===-1) lastDreIdx = STATE.data.lastMonthIdx;
+  const viewIdx = (STATE.currentMonthIdx!=null && STATE.currentMonthIdx<=lastDreIdx) ? STATE.currentMonthIdx : lastDreIdx;
 
-  const lucroAtual = lucro[lastDreIdx];
-  const despAtual = desp[lastDreIdx];
+  const totalGeralCat = d.categories.find(x=>x.name==='TOTAL GERAL PEÇAS');
+  const totalGeralTarget = totalGeralCat ? totalGeralCat.targets[0] : null;
+  const faturamentoTotal = totalGeralTarget ? totalGeralTarget.vendas[viewIdx] : null;
+
+  const lucroAtual = lucro[viewIdx];
+  const despAtual = desp[viewIdx]; // negative fraction in the sheet (a debit)
+  const despesaValor = (typeof despAtual==='number' && typeof faturamentoTotal==='number') ? Math.abs(despAtual)*faturamentoTotal : null;
   const margem = (typeof despAtual === 'number') ? (1+despAtual) : null;
 
   document.getElementById('dreStats').innerHTML = `
-    <div class="stat"><div class="lbl">Lucro líquido (${MONTHS[lastDreIdx]})</div><div class="val" style="color:${c.green}">${fmtBRL(lucroAtual)}</div></div>
-    <div class="stat"><div class="lbl">Despesas gerais</div><div class="val" style="color:${c.red}">${fmtPct(Math.abs(despAtual),1)}</div></div>
-    <div class="stat"><div class="lbl">Margem após despesas gerais</div><div class="val">${fmtPct(margem,1)}</div></div>
+    <div class="stat"><div class="lbl">Faturamento total (${MONTHS[viewIdx]})</div><div class="val">${fmtBRL(faturamentoTotal)}</div></div>
+    <div class="stat"><div class="lbl">Despesas gerais</div><div class="val" style="color:${c.red}">${fmtPct(Math.abs(despAtual),1)} ${despesaValor!=null?'· '+fmtBRL(despesaValor):''}</div></div>
+    <div class="stat"><div class="lbl">Lucro Operacional (${MONTHS[viewIdx]})</div><div class="val" style="color:${c.green}">${fmtBRL(lucroAtual)}</div></div>
   `;
 
   const labels = MONTHS.slice(0, lastDreIdx+1);
@@ -1549,12 +1742,25 @@ function renderDRE(){
   const ctx = document.getElementById('dreChart').getContext('2d');
   STATE.charts.dre = new Chart(ctx, {
     data:{ labels, datasets:[
-      { type:'bar', label:'Lucro Líquido (R$)', data:lucro.slice(0,lastDreIdx+1), backgroundColor:c.green, borderRadius:5, yAxisID:'y', maxBarThickness:34 },
-      { type:'line', label:'Despesas Gerais (%)', data:desp.slice(0,lastDreIdx+1).map(v=>v==null?null:Math.abs(v)*100), borderColor:c.red, backgroundColor:c.red, tension:.3, yAxisID:'y1', pointRadius:3 }
+      { type:'bar', label:'Lucro Operacional (R$)', data:lucro.slice(0,lastDreIdx+1), backgroundColor:c.green, borderRadius:5, yAxisID:'y', maxBarThickness:34 },
+      { type:'line', label:'Despesas Gerais (%)', data:desp.slice(0,lastDreIdx+1).map(v=>v==null?null:Math.abs(v)*100), borderColor:c.red, backgroundColor:c.red, tension:.3, yAxisID:'y1', pointRadius:3, pointHoverRadius:6 }
     ]},
     options:{
       responsive:true, maintainAspectRatio:false,
-      plugins:{ legend:{ labels:{color:c.textDim} } },
+      onClick:(evt, elements)=>{
+        if(!elements.length) return;
+        const idx = elements[0].index;
+        if(idx <= STATE.data.lastMonthIdx){
+          document.getElementById('monthSelect').value = idx;
+          STATE.currentMonthIdx = idx;
+          renderKPI(); renderCategoryCards(); renderQuimicos(); renderDRE(); renderInsights();
+        }
+      },
+      onHover:(evt, elements)=>{ evt.native.target.style.cursor = elements.length ? 'pointer' : 'default'; },
+      plugins:{
+        legend:{ labels:{color:c.textDim} },
+        tooltip:{ callbacks:{ label:(k)=> k.datasetIndex===0 ? ('Lucro Operacional: '+fmtBRL(k.parsed.y)) : ('Despesas Gerais: '+k.parsed.y.toFixed(1)+'%') } }
+      },
       scales:{
         x:{ ticks:{color:c.textDim}, grid:{color:c.border} },
         y:{ position:'left', ticks:{color:c.textDim, callback:v=>fmtBRL(v,true)}, grid:{color:c.border} },
@@ -1568,31 +1774,110 @@ function renderDRE(){
    RENDER: MEDIA TABLE
    ========================================================================= */
 function renderMediaTable(){
+  const d = STATE.data;
   const lastIdx = STATE.data.lastMonthIdx;
-  const flat = allTargetsFlat();
-  const order = { JO:0, JP:1, CONSOLIDADO:2 };
-  flat.sort((a,b)=> order[storeGroupOf(a.target.targetName)] - order[storeGroupOf(b.target.targetName)]);
-  const table = document.getElementById('mediaTable');
-  let html = `<thead><tr><th>Loja</th><th>Linha</th><th>Meta</th><th>Média '26</th><th>Média '25</th><th>Variação</th><th>LB Média '26</th><th>LB Média '25</th><th>Lucro Bruto Médio</th></tr></thead><tbody>`;
-  flat.forEach(f=>{
-    const t = f.target;
-    let deltaHtml = '—';
-    if(typeof t.media26==='number' && typeof t.media25==='number' && t.media25>0){
-      const delta = ((t.media26-t.media25)/t.media25)*100;
-      const cls = delta>=0?'up':'down';
-      deltaHtml = `<span class="delta-chip ${cls}">${delta>=0?'▲':'▼'} ${Math.abs(delta).toFixed(1)}%</span>`;
+  const usingRealPriorYear = STATE.hasPriorYear && STATE.dataByYear && STATE.dataByYear['2025'];
+
+  const subEl = document.getElementById('mediaSectionSub');
+  if(subEl){
+    subEl.textContent = usingRealPriorYear
+      ? `Comparando ${MONTHS[0]}–${MONTHS[lastIdx]}/26 com o mesmo período em 2025 (aba "2025" da planilha) — Atacado já consolidado.`
+      : "Média mensal (coluna Média '25 da planilha) — envie as abas \"2025\" e \"2026\" no mesmo arquivo para comparar o mesmo período mês a mês.";
+  }
+
+  function getTarget(catName, targetName, ds){
+    ds = ds || d;
+    const cat = ds.categories.find(c=>c.name===catName);
+    return cat ? cat.targets.find(t=>t.targetName===targetName) : null;
+  }
+
+  // When we have the real 2025 tab, average only Jan..lastIdx of each year (same window) instead
+  // of trusting the sheet's pre-baked Média '25 column (which may cover a different span).
+  function periodStats(t){
+    if(!t) return { media:null, lbMedia:null };
+    return { media: avgSeries(t.vendas, lastIdx), lbMedia: avgSeries(t.lb, lastIdx) };
+  }
+
+  function rowFromTarget(loja, name, catName, targetName){
+    const t26 = getTarget(catName, targetName, d);
+    if(!t26) return null;
+    if(usingRealPriorYear){
+      const t25 = getTarget(catName, targetName, STATE.dataByYear['2025']);
+      const s26 = periodStats(t26), s25 = periodStats(t25);
+      return { loja, name, meta:t26.metaValue, media26:s26.media, media25:s25.media, lbMedia26:s26.lbMedia, lbMedia25:s25.lbMedia };
     }
-    const lucroMedio = avgSeries(lucroSeries(t), lastIdx);
+    return { loja, name, meta:t26.metaValue, media26:t26.media26, media25:t26.media25, lbMedia26:t26.lbMedia26, lbMedia25:t26.lbMedia25 };
+  }
+
+  function rowFromCombined(loja, name, catName){
+    const cat26 = d.categories.find(c=>c.name===catName);
+    if(!cat26) return null;
+    const targets26 = cat26.targets;
+    const meta = targets26.reduce((s,t)=> s+(t.metaValue||0), 0);
+    if(usingRealPriorYear){
+      const cat25 = STATE.dataByYear['2025'].categories.find(c=>c.name===catName);
+      const targets25 = cat25 ? cat25.targets : [];
+      let sum26=0, sum25=0, lucro26=0, lucro25=0;
+      targets26.forEach(t=>{ const s=periodStats(t); sum26+=(s.media||0); lucro26+=(s.media||0)*(s.lbMedia||0); });
+      targets25.forEach(t=>{ const s=periodStats(t); sum25+=(s.media||0); lucro25+=(s.media||0)*(s.lbMedia||0); });
+      return { loja, name, meta, media26:sum26, media25: targets25.length?sum25:null, lbMedia26: sum26>0?lucro26/sum26:null, lbMedia25: sum25>0?lucro25/sum25:null };
+    }
+    const media26 = targets26.reduce((s,t)=> s+(t.media26||0), 0);
+    const media25 = targets26.reduce((s,t)=> s+(t.media25||0), 0);
+    const lucro26 = targets26.reduce((s,t)=> s+((t.media26||0)*(t.lbMedia26||0)), 0);
+    const lucro25 = targets26.reduce((s,t)=> s+((t.media25||0)*(t.lbMedia25||0)), 0);
+    return { loja, name, meta, media26, media25, lbMedia26: media26>0?lucro26/media26:null, lbMedia25: media25>0?lucro25/media25:null };
+  }
+
+  const rows = [
+    rowFromTarget('Loja JO', 'Mecânica', 'MECÂNICA','META JO'),
+    rowFromTarget('Loja JP', 'Mecânica', 'MECÂNICA','META JP'),
+    rowFromTarget('Loja JO', 'Acessórios', 'ACESSÓRIOS','META JO'),
+    rowFromTarget('Loja JP', 'Acessórios', 'ACESSÓRIOS','META JP'),
+    rowFromTarget('Geral', 'Lanternagem', 'LANTERNAGEM','META'),
+    rowFromCombined('Geral', 'Atacado (Balcão + Atacado + E-comm)', 'ATACADO')
+  ].filter(Boolean);
+
+  const table = document.getElementById('mediaTable');
+  let html = `<thead><tr>
+    <th class="left">Canal</th><th>Meta</th>
+    <th>Vendas '26</th><th>Vendas '25</th><th>Cresc.</th>
+    <th>Margem '26 → '25</th><th>Variação</th>
+    <th class="left">Leitura</th>
+  </tr></thead><tbody>`;
+
+  rows.forEach(r=>{
+    let growthHtml = '—', growthPct = null;
+    if(typeof r.media26==='number' && typeof r.media25==='number' && r.media25>0){
+      growthPct = ((r.media26-r.media25)/r.media25)*100;
+      const cls = growthPct>=0?'up':'down';
+      growthHtml = `<span class="delta-chip ${cls}">${growthPct>=0?'▲':'▼'} ${Math.abs(growthPct).toFixed(1)}%</span>`;
+    }
+    let marginHtml = '—', marginPP = null;
+    if(typeof r.lbMedia26==='number' && typeof r.lbMedia25==='number'){
+      marginPP = (r.lbMedia26 - r.lbMedia25)*100;
+      const cls = marginPP>=0?'up':'down';
+      marginHtml = `<span class="delta-chip ${cls}">${marginPP>=0?'▲':'▼'} ${Math.abs(marginPP).toFixed(1)} p.p.</span>`;
+    }
+    let leitura = '—';
+    if(growthPct!=null && marginPP!=null){
+      if(growthPct>0 && marginPP<0) leitura = '⚠ Vendeu mais, margem caiu';
+      else if(growthPct<0 && marginPP>0) leitura = '↑ Vendeu menos, margem melhorou';
+      else if(growthPct>0 && marginPP>=0) leitura = '✅ Cresceu com margem saudável';
+      else leitura = '⚠ Vendas e margem em queda';
+    }
+    const marginCombo = (typeof r.lbMedia26==='number' && typeof r.lbMedia25==='number')
+      ? `<span class="margin-combo">${fmtPct(r.lbMedia26,1)}<span class="arrow">→</span>${fmtPct(r.lbMedia25,1)}</span>`
+      : '—';
     html += `<tr>
-      <td>${STORE_LABELS[storeGroupOf(t.targetName)].replace(' (todas as lojas)','')}</td>
-      <td class="name">${t.category.replace('TOTAL GERAL PEÇAS','TOTAL GERAL')} — ${t.targetName}</td>
-      <td>${fmtBRL(t.metaValue)}</td>
-      <td>${fmtBRL(t.media26)}</td>
-      <td>${fmtBRL(t.media25)}</td>
-      <td>${deltaHtml}</td>
-      <td>${fmtPct(t.lbMedia26,1)}</td>
-      <td>${fmtPct(t.lbMedia25,1)}</td>
-      <td>${fmtBRL(lucroMedio)}</td>
+      <td class="name">${r.name}<span class="loja-badge">${r.loja}</span></td>
+      <td>${fmtBRL(r.meta,true)}</td>
+      <td>${fmtBRL(r.media26,true)}</td>
+      <td>${fmtBRL(r.media25,true)}</td>
+      <td>${growthHtml}</td>
+      <td>${marginCombo}</td>
+      <td>${marginHtml}</td>
+      <td class="leitura" title="${leitura.replace(/^\S+\s/,'')}">${leitura}</td>
     </tr>`;
   });
   html += '</tbody>';
@@ -1613,7 +1898,7 @@ function renderMonthSelect(){
   }
   sel.value = STATE.currentMonthIdx;
   sel.classList.remove('hidden');
-  sel.onchange = ()=>{ STATE.currentMonthIdx = parseInt(sel.value,10); renderKPI(); renderChannelGauges(); renderCategoryCards(); };
+  sel.onchange = ()=>{ STATE.currentMonthIdx = parseInt(sel.value,10); renderKPI(); renderCategoryCards(); renderInsights(); renderQuimicos(); renderDRE(); };
 }
 
 /* =========================================================================
@@ -1626,12 +1911,10 @@ function renderAll(){
   document.getElementById('dashboard').classList.remove('hidden');
   renderMonthSelect();
   renderKPI();
-  renderChannelGauges();
   renderInsights();
   renderCategoryCards();
   renderAccumChart();
   renderLucroChart();
-  renderSmallMultiples();
   renderTrendSelect();
   renderTrendChart();
   renderCompareChart();
@@ -1652,12 +1935,14 @@ function handleFile(file){
     try{
       const data = new Uint8Array(e.target.result);
       const wb = XLSX.read(data, {type:'array', cellDates:false});
-      const parsed = parseWorkbook(wb);
-      STATE.data = parsed;
+      const loaded = loadWorkbookMultiYear(wb);
+      STATE.data = loaded.current;
+      STATE.dataByYear = loaded.byYear;
+      STATE.hasPriorYear = loaded.hasPriorYear;
       STATE.currentMonthIdx = null;
       STATE.selectedVendMonthIdx = null;
-      document.getElementById('fileMeta').textContent = file.name + ' · ' + new Date().toLocaleString('pt-BR');
-      safeStorageSet(STORAGE_KEY, JSON.stringify({ parsed, fileName:file.name, savedAt:Date.now() }));
+      document.getElementById('fileMeta').textContent = file.name + (loaded.hasPriorYear ? ' · 2026+2025' : '') + ' · ' + new Date().toLocaleString('pt-BR');
+      safeStorageSet(STORAGE_KEY, JSON.stringify({ parsed:loaded.current, fileName:file.name, savedAt:Date.now() }));
       renderAll();
     }catch(err){
       alert('Não foi possível ler essa planilha. Verifique se é o arquivo "Reunião Pós-Vendas" no formato esperado.\n\nDetalhe técnico: ' + err.message);
@@ -1690,12 +1975,14 @@ async function autoLoadFromRepo(){
     if(!res.ok) throw new Error('HTTP ' + res.status);
     const buffer = await res.arrayBuffer();
     const wb = XLSX.read(new Uint8Array(buffer), { type:'array', cellDates:false });
-    const parsed = parseWorkbook(wb);
-    STATE.data = parsed;
+    const loaded = loadWorkbookMultiYear(wb);
+    STATE.data = loaded.current;
+    STATE.dataByYear = loaded.byYear;
+    STATE.hasPriorYear = loaded.hasPriorYear;
     STATE.currentMonthIdx = null;
     STATE.selectedVendMonthIdx = null;
-    document.getElementById('fileMeta').textContent = AUTO_LOAD_FILENAME + ' · atualizado automaticamente · ' + new Date().toLocaleString('pt-BR');
-    safeStorageSet(STORAGE_KEY, JSON.stringify({ parsed, fileName:AUTO_LOAD_FILENAME, savedAt:Date.now() }));
+    document.getElementById('fileMeta').textContent = AUTO_LOAD_FILENAME + (loaded.hasPriorYear ? ' · 2026+2025' : '') + ' · atualizado automaticamente · ' + new Date().toLocaleString('pt-BR');
+    safeStorageSet(STORAGE_KEY, JSON.stringify({ parsed:loaded.current, fileName:AUTO_LOAD_FILENAME, savedAt:Date.now() }));
     renderAll();
     if(statusEl) statusEl.textContent = '';
     return true;
