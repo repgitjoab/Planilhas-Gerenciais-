@@ -75,6 +75,13 @@
   /* ---------- layout ---------- */
   .wrap{max-width:1420px; margin:0 auto; padding:24px 26px;}
   @media(max-width:640px){ .wrap{padding:16px 14px;} .topbar{padding:12px 14px;} }
+  @media(max-width:480px){
+    .btn{ padding:7px 10px; font-size:11.5px; }
+    .btn-icon{ width:32px; height:32px; font-size:13px; }
+    select{ font-size:11.5px; padding:7px 9px; }
+    .kpi-card.hero .kpi-value{ font-size:23px; }
+    .kpi-value{ font-size:19px; }
+  }
   section{margin-bottom:34px;}
   .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px; gap:12px; flex-wrap:wrap;}
   .section-head h2{font-size:17px; margin:0; color:var(--text); font-weight:700; display:flex; align-items:center; gap:9px;}
@@ -145,6 +152,34 @@
   .channel-table .dist-cell.neg{color:var(--red);}
 
   .channel-tables-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; margin-bottom:14px; align-items:start;}
+
+  /* ---------- mobile: turn wide tables into stacked label/value cards instead of horizontal scroll ---------- */
+  @media(max-width:640px){
+    .channel-table, .media-table{ display:block; width:100%; }
+    .channel-table thead, .media-table thead{ display:none; }
+    .channel-table tbody, .media-table tbody,
+    .channel-table tr, .media-table tr{ display:block; width:100%; }
+    .channel-table tr, .media-table tr{
+      border:1px solid var(--border-soft); border-radius:10px; padding:10px 12px; margin-bottom:10px; background:var(--panel-2);
+    }
+    .channel-table tr:last-child, .media-table tr:last-child{ margin-bottom:0; }
+    .channel-table td, .media-table td{
+      display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+      padding:5px 0; border-bottom:1px dashed var(--border-soft); text-align:right; white-space:normal;
+    }
+    .channel-table td:last-child, .media-table td:last-child{ border-bottom:none; }
+    .channel-table td::before, .media-table td::before{
+      content:attr(data-label); font-family:var(--font); font-size:10.5px; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.04em; color:var(--text-faint); text-align:left; flex:none; max-width:44%;
+    }
+    .channel-table td.ch-name, .media-table td.name{
+      display:block; text-align:left; padding-bottom:8px; margin-bottom:4px; border-bottom:1px solid var(--border); font-size:14px;
+    }
+    .channel-table td.ch-name::before, .media-table td.name::before{ content:none; }
+    .media-table td.name .loja-badge{ display:inline; margin-left:6px; }
+    .media-table td.leitura{ max-width:none; }
+    .channel-table tr.subchannel-total{ border-color:var(--gold); }
+  }
 
   .insight-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px;}
   .insight-card{padding:16px; display:flex; flex-direction:column; gap:10px;}
@@ -889,13 +924,13 @@ function buildChannelTableHTML(title, rows, note){
     const dist = (r.lbMes!=null && r.marginTarget!=null) ? (r.lbMes - r.marginTarget) : null;
     const distClass = dist==null ? '' : (dist>=0?'pos':'neg');
     return `<tr>
-      <td class="ch-name">${r.name}</td>
-      <td class="num">${fmtBRL(r.meta)}</td>
-      <td class="num">${fmtBRL(r.vendas)}</td>
-      <td class="num">${pct!=null?pct.toFixed(0)+'%':'—'}</td>
-      <td class="num">${fmtPct(r.lbMes,1)}</td>
-      <td class="num">${fmtPct(r.marginTarget,0)}</td>
-      <td class="num dist-cell ${distClass}">${dist!=null?(dist>=0?'+':'')+fmtPP(dist,1):'—'}</td>
+      <td class="ch-name" data-label="Canal">${r.name}</td>
+      <td class="num" data-label="Meta">${fmtBRL(r.meta)}</td>
+      <td class="num" data-label="Faturamento Mês">${fmtBRL(r.vendas)}</td>
+      <td class="num" data-label="% Meta">${pct!=null?pct.toFixed(0)+'%':'—'}</td>
+      <td class="num" data-label="Margem Mês">${fmtPct(r.lbMes,1)}</td>
+      <td class="num" data-label="Margem Mínima">${fmtPct(r.marginTarget,0)}</td>
+      <td class="num dist-cell ${distClass}" data-label="Distância">${dist!=null?(dist>=0?'+':'')+fmtPP(dist,1):'—'}</td>
     </tr>`;
   }).join('');
   return `
@@ -1870,14 +1905,14 @@ function renderMediaTable(){
       ? `<span class="margin-combo">${fmtPct(r.lbMedia26,1)}<span class="arrow">→</span>${fmtPct(r.lbMedia25,1)}</span>`
       : '—';
     html += `<tr>
-      <td class="name">${r.name}<span class="loja-badge">${r.loja}</span></td>
-      <td>${fmtBRL(r.meta,true)}</td>
-      <td>${fmtBRL(r.media26,true)}</td>
-      <td>${fmtBRL(r.media25,true)}</td>
-      <td>${growthHtml}</td>
-      <td>${marginCombo}</td>
-      <td>${marginHtml}</td>
-      <td class="leitura" title="${leitura.replace(/^\S+\s/,'')}">${leitura}</td>
+      <td class="name" data-label="Canal">${r.name}<span class="loja-badge">${r.loja}</span></td>
+      <td data-label="Meta">${fmtBRL(r.meta,true)}</td>
+      <td data-label="Vendas '26">${fmtBRL(r.media26,true)}</td>
+      <td data-label="Vendas '25">${fmtBRL(r.media25,true)}</td>
+      <td data-label="Cresc. Vendas">${growthHtml}</td>
+      <td data-label="Margem '26 → '25">${marginCombo}</td>
+      <td data-label="Variação Margem">${marginHtml}</td>
+      <td class="leitura" data-label="Leitura" title="${leitura.replace(/^\S+\s/,'')}">${leitura}</td>
     </tr>`;
   });
   html += '</tbody>';
