@@ -151,6 +151,40 @@
   .channel-table .dist-cell.pos{color:var(--green);}
   .channel-table .dist-cell.neg{color:var(--red);}
 
+  .info-btn{
+    display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; margin-left:6px;
+    border-radius:50%; border:1px solid var(--border); background:var(--panel-2); color:var(--text-dim);
+    font-size:10.5px; cursor:pointer; vertical-align:middle; line-height:1; padding:0;
+  }
+  .info-btn:hover{border-color:var(--gold); color:var(--gold);}
+
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:200; display:none;
+    align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-box{
+    background:var(--panel); border:1px solid var(--border); border-radius:16px; max-width:440px; width:100%;
+    padding:22px; position:relative; box-shadow:0 20px 60px rgba(0,0,0,0.35); max-height:88vh; overflow-y:auto;
+    transition:max-width .15s ease;
+  }
+  .modal-box.wide{max-width:680px;}
+  .modal-close{
+    position:absolute; top:14px; right:14px; width:28px; height:28px; border-radius:50%; border:1px solid var(--border);
+    background:var(--panel-2); color:var(--text-dim); cursor:pointer; font-size:13px;
+  }
+  .modal-close:hover{color:var(--red); border-color:var(--red);}
+  .modal-title{font-size:16px; font-weight:700; color:var(--text); padding-right:30px;}
+  .modal-sub{font-size:11.5px; color:var(--text-faint); margin-top:2px; margin-bottom:16px;}
+  .modal-stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;}
+  .modal-stat{background:var(--panel-2); border:1px solid var(--border-soft); border-radius:10px; padding:12px;}
+  .modal-stat-label{font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-dim); font-weight:700; margin-bottom:4px;}
+  .modal-stat-val{font-family:var(--mono); font-size:18px; font-weight:700; color:var(--text);}
+  .modal-stat-prev{font-size:10.5px; color:var(--text-faint); margin:3px 0 6px;}
+  .modal-suggestion{font-size:12.5px; color:var(--text-dim); line-height:1.6; background:var(--gold-soft); border-left:3px solid var(--gold); border-radius:0 8px 8px 0; padding:12px 14px;}
+  .modal-suggestion b{color:var(--text);}
+  @media(max-width:480px){ .modal-stat-grid{grid-template-columns:1fr;} }
+
   .channel-tables-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; margin-bottom:14px; align-items:start;}
 
   /* ---------- mobile: turn wide tables into stacked label/value cards instead of horizontal scroll ---------- */
@@ -513,6 +547,13 @@
 
 <footer>Painel gerado a partir da planilha Excel · dados processados localmente no navegador · Jorlan GO</footer>
 
+<div class="modal-overlay" id="insightModalOverlay" onclick="if(event.target===this) closeInsightModal();">
+  <div class="modal-box" id="insightModalBox">
+    <button class="modal-close" onclick="closeInsightModal()">✕</button>
+    <div id="insightModalContent"></div>
+  </div>
+</div>
+
 <!-- Libraries embedded below for offline / file:// reliability -->
 <script>
 /*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
@@ -590,7 +631,7 @@ function colors(){
   };
 }
 
-window.STATE = { data:null, currentMonthIdx:null, selectedVendMonthIdx:null, charts:{}, smCharts:[], viewMode:'lojas' };
+window.STATE = { data:null, currentMonthIdx:null, selectedVendMonthIdx:null, charts:{}, smCharts:[], viewMode:'lojas', channelInsightData:[], channelChartData:[] };
 const STATE = window.STATE;
 
 function setViewMode(mode){
@@ -918,18 +959,24 @@ function renderKPI(){
    RENDER: CHANNEL TABLES (Por loja / Consolidado toggle)
    Meta, Faturamento do mês, % da meta, Margem do mês x Margem mínima, distância.
    ========================================================================= */
-function buildChannelTableHTML(title, rows, note){
+function buildChannelTableHTML(title, rows, note, headerLabels){
+  const headers = headerLabels || ['Canal','Meta','Faturamento<br>Mês','%<br>Meta','Margem<br>Mês','Margem<br>Mínima','Distância'];
   const rowsHtml = rows.map(r=>{
     const pct = r.meta ? (r.vendas/r.meta)*100 : null;
     const dist = (r.lbMes!=null && r.marginTarget!=null) ? (r.lbMes - r.marginTarget) : null;
     const distClass = dist==null ? '' : (dist>=0?'pos':'neg');
+    const infoBtn = (r.insightIdx!=null)
+      ? `<button class="info-btn" onclick="showChannelInsight(${r.insightIdx})" title="Comparar com o mês anterior">ⓘ</button>`
+      : (r.chartIdx!=null)
+      ? `<button class="info-btn" onclick="showChannelChart(${r.chartIdx})" title="Ver evolução mensal">📈</button>`
+      : '';
     return `<tr>
-      <td class="ch-name" data-label="Canal">${r.name}</td>
-      <td class="num" data-label="Meta">${fmtBRL(r.meta)}</td>
-      <td class="num" data-label="Faturamento Mês">${fmtBRL(r.vendas)}</td>
-      <td class="num" data-label="% Meta">${pct!=null?pct.toFixed(0)+'%':'—'}</td>
-      <td class="num" data-label="Margem Mês">${fmtPct(r.lbMes,1)}</td>
-      <td class="num" data-label="Margem Mínima">${fmtPct(r.marginTarget,0)}</td>
+      <td class="ch-name" data-label="Canal">${r.name}${infoBtn}</td>
+      <td class="num" data-label="${headers[1].replace('<br>',' ')}">${fmtBRL(r.meta)}</td>
+      <td class="num" data-label="${headers[2].replace('<br>',' ')}">${fmtBRL(r.vendas)}</td>
+      <td class="num" data-label="${headers[3].replace('<br>',' ')}">${pct!=null?pct.toFixed(0)+'%':'—'}</td>
+      <td class="num" data-label="${headers[4].replace('<br>',' ')}">${fmtPct(r.lbMes,1)}</td>
+      <td class="num" data-label="${headers[5].replace('<br>',' ')}">${fmtPct(r.marginTarget,0)}</td>
       <td class="num dist-cell ${distClass}" data-label="Distância">${dist!=null?(dist>=0?'+':'')+fmtPP(dist,1):'—'}</td>
     </tr>`;
   }).join('');
@@ -940,8 +987,8 @@ function buildChannelTableHTML(title, rows, note){
       <div class="table-scroll">
       <table class="channel-table">
         <thead><tr>
-          <th>Canal</th><th class="num">Meta</th><th class="num">Faturamento<br>Mês</th><th class="num">%<br>Meta</th>
-          <th class="num">Margem<br>Mês</th><th class="num">Margem<br>Mínima</th><th class="num">Distância</th>
+          <th>${headers[0]}</th><th class="num">${headers[1]}</th><th class="num">${headers[2]}</th><th class="num">${headers[3]}</th>
+          <th class="num">${headers[4]}</th><th class="num">${headers[5]}</th><th class="num">${headers[6]}</th>
         </tr></thead>
         <tbody>${rowsHtml}</tbody>
       </table>
@@ -954,21 +1001,49 @@ function renderChannelTables(){
   const mi = STATE.currentMonthIdx;
   const container = document.getElementById('channelTables');
   const targetOf = key => CHANNEL_DEFS.find(c=>c.key===key).marginTarget;
+  STATE.channelInsightData = [];
 
   if(STATE.viewMode === 'consolidado'){
+    const lastIdx = d.lastMonthIdx;
+    STATE.channelChartData = [];
     const rows = CHANNEL_DEFS.map(ch=>{
-      const w = channelWeighted(ch.key, mi);
-      return { name: ch.label.split(' (')[0], vendas:w.vendas, meta:w.meta, lbMes:w.lb, marginTarget:ch.marginTarget };
+      const series = channelSeries(ch.key);
+      const vendasAcum = sumSeries(series.vendas, lastIdx);
+      const lucroAcum = sumSeries(series.lucro, lastIdx);
+      const metaPerMonth = series.meta.find(v=>typeof v==='number') || 0;
+      const metaAcum = metaPerMonth * (lastIdx+1);
+      const lbAcum = vendasAcum>0 ? lucroAcum/vendasAcum : null;
+      const chartIdx = STATE.channelChartData.length;
+      STATE.channelChartData.push({
+        name: ch.label.split(' (')[0], lastIdx,
+        vendas: series.vendas.slice(0, lastIdx+1), lb: series.lb.slice(0, lastIdx+1),
+        meta: metaPerMonth, marginTarget: ch.marginTarget
+      });
+      return { name: ch.label.split(' (')[0], vendas:vendasAcum, meta:metaAcum, lbMes:lbAcum, marginTarget:ch.marginTarget, chartIdx };
     });
-    container.innerHTML = buildChannelTableHTML('Consolidado — todas as lojas', rows);
+    container.innerHTML = buildChannelTableHTML(
+      `Consolidado — acumulado ${MONTHS[0]} a ${MONTHS[lastIdx]}/26`,
+      rows,
+      'Totais do ano até agora (soma de todos os meses com dado) — não é apenas o mês selecionado no topo. Clique no ícone 📈 para ver a evolução mês a mês.',
+      ['Canal','Meta<br>Acumulada','Faturamento<br>Acumulado','%<br>Meta','Margem<br>do Período','Margem<br>Mínima','Distância']
+    );
     return;
+  }
+
+  function pushInsight(name, vendas, meta, lbMes, marginTarget, prevVendas, prevLbMes){
+    const idx = STATE.channelInsightData.length;
+    STATE.channelInsightData.push({ name, vendas, meta, lbMes, marginTarget, prevVendas, prevLbMes, monthLabel:MONTHS[mi], prevMonthLabel: mi>0?MONTHS[mi-1]:null });
+    return idx;
   }
 
   function targetRow(catName, targetName, marginTarget, displayName){
     const cat = d.categories.find(c=>c.name===catName);
     const t = cat ? cat.targets.find(x=>x.targetName===targetName) : null;
     if(!t) return null;
-    return { name: displayName, vendas:t.vendas[mi], meta:t.metaValue, lbMes:t.lb[mi], marginTarget };
+    const prevVendas = mi>0 ? t.vendas[mi-1] : null;
+    const prevLbMes = mi>0 ? t.lb[mi-1] : null;
+    const insightIdx = pushInsight(displayName, t.vendas[mi], t.metaValue, t.lb[mi], marginTarget, prevVendas, prevLbMes);
+    return { name: displayName, vendas:t.vendas[mi], meta:t.metaValue, lbMes:t.lb[mi], marginTarget, insightIdx };
   }
   const joRows = [
     targetRow('MECÂNICA','META JO', targetOf('MECÂNICA'), 'Mecânica'),
@@ -981,9 +1056,13 @@ function renderChannelTables(){
 
   const lanternagemW = channelWeighted('LANTERNAGEM', mi);
   const atacadoW = channelWeighted('ATACADO', mi);
+  const lanternagemPrev = mi>0 ? channelWeighted('LANTERNAGEM', mi-1) : null;
+  const atacadoPrev = mi>0 ? channelWeighted('ATACADO', mi-1) : null;
   const geralRows = [
-    { name:'Lanternagem', vendas:lanternagemW.vendas, meta:lanternagemW.meta, lbMes:lanternagemW.lb, marginTarget:targetOf('LANTERNAGEM') },
-    { name:'Atacado (Balcão+Atacado+E-comm)', vendas:atacadoW.vendas, meta:atacadoW.meta, lbMes:atacadoW.lb, marginTarget:targetOf('ATACADO') }
+    { name:'Lanternagem', vendas:lanternagemW.vendas, meta:lanternagemW.meta, lbMes:lanternagemW.lb, marginTarget:targetOf('LANTERNAGEM'),
+      insightIdx: pushInsight('Lanternagem', lanternagemW.vendas, lanternagemW.meta, lanternagemW.lb, targetOf('LANTERNAGEM'), lanternagemPrev&&lanternagemPrev.vendas, lanternagemPrev&&lanternagemPrev.lb) },
+    { name:'Atacado (Balcão+Atacado+E-comm)', vendas:atacadoW.vendas, meta:atacadoW.meta, lbMes:atacadoW.lb, marginTarget:targetOf('ATACADO'),
+      insightIdx: pushInsight('Atacado', atacadoW.vendas, atacadoW.meta, atacadoW.lb, targetOf('ATACADO'), atacadoPrev&&atacadoPrev.vendas, atacadoPrev&&atacadoPrev.lb) }
   ];
 
   container.innerHTML = `
@@ -993,6 +1072,117 @@ function renderChannelTables(){
     </div>
     ${buildChannelTableHTML('Geral', geralRows, 'Lanternagem e Atacado não são segmentados por loja nesta planilha — valem para o negócio como um todo.')}
   `;
+}
+
+/* =========================================================================
+   INSIGHT MODAL: month-over-month comparison + a decision-support suggestion
+   ========================================================================= */
+function showChannelInsight(idx){
+  const e = STATE.channelInsightData[idx];
+  if(!e) return;
+  const c = colors();
+
+  let vendasDeltaPct = null;
+  if(typeof e.vendas==='number' && typeof e.prevVendas==='number' && e.prevVendas>0){
+    vendasDeltaPct = ((e.vendas-e.prevVendas)/e.prevVendas)*100;
+  }
+  let marginDeltaPP = null;
+  if(typeof e.lbMes==='number' && typeof e.prevLbMes==='number'){
+    marginDeltaPP = (e.lbMes-e.prevLbMes)*100;
+  }
+  const gapToTarget = (typeof e.lbMes==='number' && e.marginTarget!=null) ? (e.lbMes-e.marginTarget)*100 : null;
+
+  function deltaChip(val, suffix){
+    if(val==null) return '<span class="delta-chip" style="color:var(--text-faint); background:var(--panel-2);">sem mês anterior</span>';
+    const cls = val>=0?'up':'down';
+    return `<span class="delta-chip ${cls}">${val>=0?'▲':'▼'} ${Math.abs(val).toFixed(1)}${suffix}</span>`;
+  }
+
+  let suggestion;
+  if(vendasDeltaPct==null || marginDeltaPP==null){
+    suggestion = 'Sem dados do mês anterior para comparar ainda.';
+  } else if(vendasDeltaPct<0 && marginDeltaPP<0){
+    suggestion = 'Faturamento e margem caíram juntos. Para o próximo mês: reforce ações comerciais para recuperar volume (prospecção, campanhas) e revise a tabela de desconto — provavelmente as duas frentes precisam de atenção ao mesmo tempo.';
+  } else if(vendasDeltaPct<0 && marginDeltaPP>=0){
+    suggestion = 'O faturamento caiu, mas a margem se manteve ou melhorou. O foco no próximo mês deve ser volume — campanhas, prospecção ou recuperação de clientes inativos — sem abrir mão da margem já conquistada.';
+  } else if(vendasDeltaPct>=0 && marginDeltaPP<0){
+    suggestion = 'Vendeu mais, mas a margem caiu. Vale checar se descontos concedidos ou um mix com mais itens de baixa margem explicam a queda, e ajustar a política de preços no próximo mês.';
+  } else {
+    suggestion = 'Faturamento e margem melhoraram juntos — bom resultado. Vale manter as ações comerciais e de precificação atuais no próximo mês.';
+  }
+  if(gapToTarget!=null && gapToTarget<0){
+    suggestion += ` A margem também segue ${fmtPP(Math.abs(gapToTarget/100),1)} abaixo da meta mínima (${fmtPct(e.marginTarget,0)}) — some isso ao plano do próximo mês.`;
+  }
+
+  const modal = document.getElementById('insightModalContent');
+  document.getElementById('insightModalBox').classList.remove('wide');
+  modal.innerHTML = `
+    <div class="modal-title">${e.name}</div>
+    <div class="modal-sub">${e.monthLabel}/26 vs ${e.prevMonthLabel ? e.prevMonthLabel+'/26' : 'mês anterior indisponível'}</div>
+    <div class="modal-stat-grid">
+      <div class="modal-stat">
+        <div class="modal-stat-label">Faturamento ${e.monthLabel}</div>
+        <div class="modal-stat-val">${fmtBRL(e.vendas)}</div>
+        <div class="modal-stat-prev">${e.prevMonthLabel?('vs '+fmtBRL(e.prevVendas)+' em '+e.prevMonthLabel):''}</div>
+        ${deltaChip(vendasDeltaPct,'%')}
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-label">Margem ${e.monthLabel}</div>
+        <div class="modal-stat-val">${fmtPct(e.lbMes,1)}</div>
+        <div class="modal-stat-prev">${e.prevMonthLabel?('vs '+fmtPct(e.prevLbMes,1)+' em '+e.prevMonthLabel):''}</div>
+        ${deltaChip(marginDeltaPP,' p.p.')}
+      </div>
+    </div>
+    <div class="modal-suggestion"><b>Para o próximo mês:</b> ${suggestion}</div>
+  `;
+  document.getElementById('insightModalOverlay').classList.add('open');
+}
+function closeInsightModal(){
+  document.getElementById('insightModalOverlay').classList.remove('open');
+  if(STATE.charts.channelModal){ STATE.charts.channelModal.destroy(); STATE.charts.channelModal = null; }
+}
+
+/* Modal showing the monthly evolution (faturamento + margem) of a channel, used from the
+   Consolidado view where the table itself only shows the accumulated total. */
+function showChannelChart(idx){
+  const e = STATE.channelChartData[idx];
+  if(!e) return;
+  const c = colors();
+
+  const modal = document.getElementById('insightModalContent');
+  document.getElementById('insightModalBox').classList.add('wide');
+  modal.innerHTML = `
+    <div class="modal-title">${e.name}</div>
+    <div class="modal-sub">Faturamento e margem mês a mês — ${MONTHS[0]} a ${MONTHS[e.lastIdx]}/26</div>
+    <div class="chart-box" style="height:280px;"><canvas id="channelModalChart"></canvas></div>
+  `;
+  document.getElementById('insightModalOverlay').classList.add('open');
+
+  if(STATE.charts.channelModal) STATE.charts.channelModal.destroy();
+  const labels = MONTHS.slice(0, e.lastIdx+1);
+  const ctx = document.getElementById('channelModalChart').getContext('2d');
+  STATE.charts.channelModal = new Chart(ctx, {
+    type:'bar',
+    data:{ labels, datasets:[
+      { type:'bar', label:'Faturamento', data:e.vendas, backgroundColor:c.blue, borderRadius:5, yAxisID:'y', maxBarThickness:34, order:2 },
+      { type:'line', label:'Meta', data:labels.map(()=>e.meta), borderColor:c.textFaint, borderDash:[5,4], borderWidth:1.5, pointRadius:0, tension:0, yAxisID:'y', order:1 },
+      { type:'line', label:'Margem (%)', data:e.lb.map(v=>v==null?null:v*100), borderColor:c.gold, backgroundColor:c.gold, tension:0, pointRadius:3, pointHoverRadius:6, yAxisID:'y1', order:0 },
+      { type:'line', label:'Margem mínima', data:labels.map(()=>e.marginTarget*100), borderColor:c.red, borderDash:[3,3], borderWidth:1.5, pointRadius:0, tension:0, yAxisID:'y1', order:1 }
+    ]},
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      interaction:{ mode:'index', intersect:false },
+      plugins:{
+        legend:{ labels:{ color:c.textDim, font:{size:10.5}, boxWidth:14 } },
+        tooltip:{ callbacks:{ label:(k)=> k.dataset.label + ': ' + (k.dataset.yAxisID==='y1' ? k.parsed.y.toFixed(1)+'%' : fmtBRL(k.parsed.y)) } }
+      },
+      scales:{
+        x:{ ticks:{color:c.textDim}, grid:{color:c.border} },
+        y:{ position:'left', beginAtZero:true, ticks:{color:c.textDim, callback:v=>fmtBRL(v,true)}, grid:{color:c.border} },
+        y1:{ position:'right', ticks:{color:c.textDim, callback:v=>v+'%'}, grid:{display:false} }
+      }
+    }
+  });
 }
 
 /* =========================================================================
@@ -1541,19 +1731,21 @@ function renderTrendChart(){
   if(STATE.charts.trend) STATE.charts.trend.destroy();
   const ctx = document.getElementById('trendChart').getContext('2d');
   STATE.charts.trend = new Chart(ctx, {
+    type:'bar',
     data:{ labels, datasets:[
       { type:'bar', label:'Vendas', data:vendasData, backgroundColor:c.blue, borderRadius:5, maxBarThickness:38, order:2 },
       { type:'line', label:'Meta', data:metaData, borderColor:c.gold, borderDash:[6,4], borderWidth:2, pointRadius:0, tension:0, order:1, hidden:false }
     ]},
     options:{
       responsive:true, maintainAspectRatio:false,
+      interaction:{ mode:'index', intersect:false },
       plugins:{
         legend:{ labels:{ color:c.textDim } },
         tooltip:{ callbacks:{ label:(k)=> k.dataset.label+': '+fmtBRL(k.parsed.y) } }
       },
       scales:{
         x:{ ticks:{color:c.textDim}, grid:{color:c.border} },
-        y:{ ticks:{color:c.textDim, callback:v=>fmtBRL(v,true)}, grid:{color:c.border} }
+        y:{ beginAtZero:true, ticks:{color:c.textDim, callback:v=>fmtBRL(v,true)}, grid:{color:c.border} }
       }
     }
   });
@@ -1708,12 +1900,14 @@ function renderQuimicos(){
   if(STATE.charts.quimicos) STATE.charts.quimicos.destroy();
   const ctx = document.getElementById('quimicosChart').getContext('2d');
   STATE.charts.quimicos = new Chart(ctx, {
+    type:'bar',
     data:{ labels, datasets:[
-      { type:'bar', label:'Custo total (R$)', data:custo.slice(0,lastIdx+1), backgroundColor:c.red, borderRadius:5, yAxisID:'y', maxBarThickness:34 },
-      { type:'line', label:'Produtos vendidos', data:qtdData, borderColor:c.gold, backgroundColor:c.gold, tension:.3, yAxisID:'y1', pointRadius:3, pointHoverRadius:6 }
+      { type:'bar', label:'Custo total (R$)', data:custo.slice(0,lastIdx+1), backgroundColor:c.red, borderRadius:5, yAxisID:'y', maxBarThickness:34, order:2 },
+      { type:'line', label:'Produtos vendidos', data:qtdData, borderColor:c.gold, backgroundColor:c.gold, tension:0, yAxisID:'y1', pointRadius:3, pointHoverRadius:6, order:1 }
     ]},
     options:{
       responsive:true, maintainAspectRatio:false,
+      interaction:{ mode:'index', intersect:false },
       onClick:(evt, elements)=>{
         if(!elements.length) return;
         const idx = elements[0].index;
@@ -1727,7 +1921,7 @@ function renderQuimicos(){
       onHover:(evt, elements)=>{ evt.native.target.style.cursor = elements.length ? 'pointer' : 'default'; },
       plugins:{
         legend:{ labels:{color:c.textDim} },
-        tooltip:{ callbacks:{ label:(k)=> k.dataset.label+': '+ (k.datasetIndex===0 ? fmtBRL(k.parsed.y) : fmtNum(k.parsed.y)) } }
+        tooltip:{ callbacks:{ label:(k)=> k.dataset.label+': '+ (k.dataset.yAxisID==='y1' ? fmtNum(k.parsed.y) : fmtBRL(k.parsed.y)) } }
       },
       scales:{
         x:{ ticks:{color:c.textDim}, grid:{color:c.border} },
@@ -1776,12 +1970,14 @@ function renderDRE(){
   if(STATE.charts.dre) STATE.charts.dre.destroy();
   const ctx = document.getElementById('dreChart').getContext('2d');
   STATE.charts.dre = new Chart(ctx, {
+    type:'bar',
     data:{ labels, datasets:[
-      { type:'bar', label:'Lucro Operacional (R$)', data:lucro.slice(0,lastDreIdx+1), backgroundColor:c.green, borderRadius:5, yAxisID:'y', maxBarThickness:34 },
-      { type:'line', label:'Despesas Gerais (%)', data:desp.slice(0,lastDreIdx+1).map(v=>v==null?null:Math.abs(v)*100), borderColor:c.red, backgroundColor:c.red, tension:.3, yAxisID:'y1', pointRadius:3, pointHoverRadius:6 }
+      { type:'bar', label:'Lucro Operacional (R$)', data:lucro.slice(0,lastDreIdx+1), backgroundColor:c.green, borderRadius:5, yAxisID:'y', maxBarThickness:34, order:2 },
+      { type:'line', label:'Despesas Gerais (%)', data:desp.slice(0,lastDreIdx+1).map(v=>v==null?null:Math.abs(v)*100), borderColor:c.red, backgroundColor:c.red, tension:0, yAxisID:'y1', pointRadius:3, pointHoverRadius:6, order:1 }
     ]},
     options:{
       responsive:true, maintainAspectRatio:false,
+      interaction:{ mode:'index', intersect:false },
       onClick:(evt, elements)=>{
         if(!elements.length) return;
         const idx = elements[0].index;
@@ -1794,12 +1990,12 @@ function renderDRE(){
       onHover:(evt, elements)=>{ evt.native.target.style.cursor = elements.length ? 'pointer' : 'default'; },
       plugins:{
         legend:{ labels:{color:c.textDim} },
-        tooltip:{ callbacks:{ label:(k)=> k.datasetIndex===0 ? ('Lucro Operacional: '+fmtBRL(k.parsed.y)) : ('Despesas Gerais: '+k.parsed.y.toFixed(1)+'%') } }
+        tooltip:{ callbacks:{ label:(k)=> k.dataset.yAxisID==='y1' ? ('Despesas Gerais: '+k.parsed.y.toFixed(1)+'%') : ('Lucro Operacional: '+fmtBRL(k.parsed.y)) } }
       },
       scales:{
         x:{ ticks:{color:c.textDim}, grid:{color:c.border} },
-        y:{ position:'left', ticks:{color:c.textDim, callback:v=>fmtBRL(v,true)}, grid:{color:c.border} },
-        y1:{ position:'right', ticks:{color:c.textDim, callback:v=>v+'%'}, grid:{display:false} }
+        y:{ position:'left', beginAtZero:true, ticks:{color:c.textDim, callback:v=>fmtBRL(v,true)}, grid:{color:c.border} },
+        y1:{ position:'right', beginAtZero:true, ticks:{color:c.textDim, callback:v=>v+'%'}, grid:{display:false} }
       }
     }
   });
